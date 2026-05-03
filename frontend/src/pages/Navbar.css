@@ -1,0 +1,45 @@
+/* --- ESTILOS DEL NAVBAR GLOBAL --- */
+.navbar-lees {
+  height: 70px;
+  width: 100%;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 1px solid #eee;
+  position: fixed; /* Se mantiene arriba siempre */
+  top: 0;
+  left: 0;
+  z-index: 2000;
+}
+
+.nav-link-item {
+  text-decoration: none !important;
+  color: #0d6efd !important;
+  font-weight: bold;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+}
+
+.nav-link-item:hover {
+  color: #4400c4 !important;
+  text-shadow: 0px 0px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn-logout {
+  cursor: pointer;
+  border: 1px solid #dc3545;
+  border-radius: 5px;
+  background: transparent;
+  color: #dc3545;
+  padding: 8px 20px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+  background-color: #dc3545;
+  color: white;
+  box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}

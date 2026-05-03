@@ -1,0 +1,20 @@
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  /* CAMBIO CLAVE: Todo el fondo global es blanco */
+  background-color: #ffffff;
+  color: #333; /* Texto oscuro por defecto */
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}

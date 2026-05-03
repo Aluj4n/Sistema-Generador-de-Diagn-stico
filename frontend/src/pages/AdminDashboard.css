@@ -1,0 +1,160 @@
+/* --- ESTRUCTURA DE DISEÑO (Layout) --- */
+.layout-cuentas-acceso {
+  display: flex;
+  position: relative;
+  /* Altura dinámica: ocupa todo el alto menos el navbar (aprox 80px) */
+  height: calc(100vh - 80px); 
+  overflow: hidden; /* Congela la pantalla principal */
+  background-color: #f8f9fa;
+}
+
+/* --- SIDEBAR DINÁMICO (FLOTANTE) --- */
+.sidebar-dinamico {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #fff;
+  border-right: 1px solid #eee;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 100; /* Pasa por encima de la tabla */
+}
+
+.sidebar-dinamico.colapsado { width: 60px; }
+.sidebar-dinamico.expandido { 
+  width: 250px; 
+  box-shadow: 10px 0 20px rgba(0,0,0,0.1); 
+}
+
+.sidebar-header {
+  padding: 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #0d6efd;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.sidebar-list { list-style: none; padding: 10px 0; margin: 0; }
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.sidebar-item:hover { background-color: #f8fbff; }
+.sidebar-item.active {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  border-left: 4px solid #0d6efd;
+}
+
+.sidebar-icon { font-size: 1.2rem; min-width: 25px; text-align: center; }
+
+/* --- CONTENEDOR DE TABLA (CON SCROLL INTERNO) --- */
+.tabla-scroll-container {
+  flex: 1;
+  margin-left: 60px; /* Espacio para el sidebar cerrado */
+  padding: 20px;
+  overflow-y: auto; /* Solo la tabla baja y sube */
+  position: relative;
+}
+
+.table-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* --- FILAS Y HOVER --- */
+.tabla-usuarios-lees {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-usuarios-lees thead th {
+  position: sticky; /* El encabezado no se mueve al bajar */
+  top: 0;
+  background-color: #f4f6f9;
+  z-index: 10;
+  padding: 15px;
+  text-align: left;
+  color: #666;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #eee;
+}
+
+.row-hover {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border-bottom: 1px solid #eee;
+}
+
+.row-hover:hover {
+  background-color: #f8fbff;
+  transform: scale(1.01); /* Solo se expande la fila un poquito */
+  z-index: 5;
+  position: relative;
+}
+
+/* --- BOTONES DE ACCIÓN (DENTRO DE FILAS) --- */
+.btn-action {
+  padding: 6px 12px;
+  margin-right: 5px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.btn-action.edit { background-color: #e7f1ff; color: #0d6efd; border-color: #0d6efd; }
+.btn-action.edit:hover { background-color: #0d6efd; color: white; }
+
+.btn-action.disable { background-color: #fff1f2; color: #dc3545; border-color: #dc3545; }
+.btn-action.disable:hover { background-color: #dc3545; color: white; }
+
+/* --- BOTÓN REGISTRAR (SIEMPRE FIJO AL FONDO) --- */
+.btn-registrar-usuarios-fijo {
+  position: fixed;
+  bottom: 25px;
+  right: 35px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+  z-index: 200; /* Siempre visible sobre todo */
+  transition: 0.3s;
+}
+
+.btn-registrar-usuarios-fijo:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(13, 110, 253, 0.5);
+}
+
+/* --- TEXTO ANIMADO DEL SIDEBAR --- */
+.sidebar-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-left: 15px;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,15 @@
+.template-container { max-width: 650px !important; border-radius: 12px; }
+.save-box { display: flex; gap: 10px; margin-bottom: 15px; background: #f0f7ff; padding: 15px; border-radius: 8px; }
+.save-box input { flex: 1; padding: 10px; border: 1px solid #b3d7ff; border-radius: 5px; }
+.search-bar { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 20px; padding-left: 15px; }
+.template-list-scroll { max-height: 350px; overflow-y: auto; }
+.template-item-card { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 12px; border: 1px solid #eee; margin-bottom: 8px; border-radius: 8px;
+    transition: all 0.2s;
+}
+.template-item-card:hover { background: #f8f9fa; transform: translateX(5px); border-color: #0d6efd; }
+.template-name { font-weight: 600; color: #333; }
+.btn-save-template { background: #198754; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+.btn-load-template { background: #0d6efd; color: white; border: none; padding: 6px 15px; border-radius: 4px; cursor: pointer; }
+.btn-delete-template { background: none; border: none; cursor: pointer; font-size: 1.2rem; margin-left: 10px; }

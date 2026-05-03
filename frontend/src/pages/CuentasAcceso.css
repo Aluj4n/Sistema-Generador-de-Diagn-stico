@@ -1,0 +1,201 @@
+/* --- ESTRUCTURA DE DISEÑO (Layout) --- */
+.layout-cuentas-acceso {
+  display: flex;
+  position: relative;
+  height: calc(100vh - 80px); 
+  overflow: hidden; 
+  background-color: #f8f9fa;
+}
+
+/* --- SIDEBAR DINÁMICO --- */
+.sidebar-dinamico {
+  position: absolute;
+  top: 0; left: 0; height: 100%;
+  background-color: #fff;
+  border-right: 1px solid #eee;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar-dinamico.colapsado { width: 60px; }
+.sidebar-dinamico.expandido { 
+  width: 250px; 
+  box-shadow: 10px 0 20px rgba(0,0,0,0.1); 
+}
+
+.sidebar-header {
+  padding: 20px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold;
+  color: #0d6efd;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.sidebar-list { list-style: none; padding: 10px 0; margin: 0; }
+
+.sidebar-item {
+  display: flex; align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.sidebar-item:hover { background-color: #f8fbff; }
+.sidebar-item.active {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  border-left: 4px solid #0d6efd;
+}
+
+.sidebar-icon { font-size: 1.2rem; min-width: 25px; text-align: center; }
+
+.sidebar-content {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; margin-left: 15px;
+  animation: fadeIn 0.3s;
+}
+
+.sidebar-count {
+  background-color: #f0f2f5;
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  min-width: 20px;
+  text-align: center;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- CONTENEDOR DE TABLA --- */
+.tabla-scroll-container {
+  flex: 1;
+  margin-left: 60px;
+  padding: 20px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.table-container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.tabla-usuarios-lees {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* --- CABECERA Y CELDAS (CENTRADO) --- */
+.tabla-usuarios-lees thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f6f9;
+  z-index: 10;
+  padding: 15px;
+  color: #666;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #eee;
+}
+
+.tabla-usuarios-lees td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.text-center { text-align: center !important; }
+
+.row-hover:hover { background-color: #f8fbff; }
+
+/* --- BOTONES --- */
+
+/* Botón Registrar (Fijo) */
+.btn-registrar-usuarios-fijo {
+  position: fixed;
+  bottom: 25px;
+  right: 35px;
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.4);
+  z-index: 200;
+  transition: 0.3s;
+}
+
+.btn-registrar-usuarios-fijo:hover {
+  background-color: #0b5ed7;
+  transform: translateY(-3px);
+}
+
+/* Botón Editar (Moderno y Azul) */
+.btn-edit-modern {
+  background: transparent;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-edit-modern:hover {
+  background: #0d6efd;
+  color: white;
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+  transform: translateY(-1px);
+}
+
+/* --- BADGES Y TEXTO --- */
+.badge-rol {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-rol.admin { background: #e3f2fd; color: #1976d2; }
+.badge-rol.radiólogo { background: #f3e5f5; color: #7b1fa2; }
+.badge-rol.clínica { background: #e8f5e9; color: #388e3c; }
+
+.font-bold {
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+/* --- CABECERA Y CELDAS (CENTRADO TOTAL) --- */
+.tabla-usuarios-lees thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f6f9;
+  z-index: 10;
+  padding: 15px;
+  color: #666;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #eee;
+  /* Forzamos centrado en cabeceras */
+  text-align: center !important; 
+}
+
+.tabla-usuarios-lees td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f1f1;
+  /* Forzamos centrado en todas las celdas de datos */
+  text-align: center !important; 
+}

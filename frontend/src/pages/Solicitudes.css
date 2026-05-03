@@ -1,0 +1,233 @@
+/* ==========================================================================
+   ESTRUCTURA PRINCIPAL (LAYOUT)
+   ========================================================================== */
+.layout-solicitudes {
+  display: flex;
+  position: relative;
+  height: calc(100vh - 80px); 
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+/* ==========================================================================
+   SIDEBAR DINÁMICO (RETRACTIL)
+   ========================================================================== */
+.sidebar-dinamico {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #fff;
+  border-right: 1px solid #eee;
+  /* Transición suave para el efecto de expansión */
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar-dinamico.colapsado { 
+  width: 60px; 
+}
+
+.sidebar-dinamico.expandido { 
+  width: 250px; 
+  box-shadow: 10px 0 20px rgba(0,0,0,0.1); 
+}
+
+.sidebar-header {
+  padding: 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #0d6efd;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.sidebar-list { 
+  list-style: none; 
+  padding: 10px 0; 
+  margin: 0; 
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.sidebar-item:hover { 
+  background-color: #f8fbff; 
+}
+
+.sidebar-item.active {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+  border-left: 4px solid #0d6efd;
+}
+
+.sidebar-icon { 
+  font-size: 1.2rem; 
+  min-width: 25px; 
+  text-align: center; 
+}
+
+/* Animación para el texto del sidebar */
+.sidebar-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-left: 15px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.count {
+  background-color: #f0f2f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  color: #666;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   CONTENEDOR DE TABLA (SCROLL INTERNO)
+   ========================================================================== */
+.tabla-scroll-container {
+  flex: 1;
+  margin-left: 60px; /* Espacio fijo para el sidebar colapsado */
+  padding: 30px;
+  overflow-y: auto;
+  position: relative;
+}
+
+.table-container-soli {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   TABLA DE SOLICITUDES LEES
+   ========================================================================== */
+.tabla-solicitudes-lees {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-solicitudes-lees thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f6f9;
+  z-index: 10;
+  padding: 15px;
+  text-align: left;
+  color: #444;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.row-solicitud {
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #eee;
+}
+
+.row-solicitud:hover {
+  background-color: #f0f7ff;
+}
+
+.row-solicitud td {
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* ==========================================================================
+   COMPONENTES INTERNOS (SELECTS Y BADGES)
+   ========================================================================== */
+.select-assign {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  background-color: #fff;
+  font-size: 0.85rem;
+  color: #495057;
+  cursor: pointer;
+  width: 100%;
+}
+
+.select-assign:focus {
+  border-color: #0d6efd;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.user-assigned {
+  font-weight: 600;
+  color: #212529;
+  display: flex;
+  align-items: center;
+}
+
+.user-assigned::before {
+  content: '👤';
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+  min-width: 80px;
+}
+
+/* Colores de estados específicos */
+.status-badge.pendiente { background-color: #fff3cd; color: #856404; }
+.status-badge.en-proceso { background-color: #cce5ff; color: #004085; }
+.status-badge.firmado { background-color: #d4edda; color: #155724; }
+.status-badge.cancelado { background-color: #f8d7da; color: #721c24; }
+
+/* ==========================================================================
+   BOTÓN FLOTANTE
+   ========================================================================== */
+.btn-refresh-soli {
+  position: fixed;
+  bottom: 25px;
+  right: 35px;
+  background-color: #198754;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(25, 135, 84, 0.4);
+  z-index: 200;
+  transition: 0.3s;
+}
+
+.btn-refresh-soli:hover {
+  background-color: #157347;
+  transform: translateY(-3px);
+}

@@ -1,0 +1,462 @@
+/* src/pages/config/ConfigReport.css */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- SIDEBAR IZQUIERDO --- */
+.sidebar {
+  width: 280px; /* Un poco más ancho para leer bien */
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+
+/* 1. CAMBIO DE NOMBRE: Prototipo */
+.sidebar-brand {
+  font-size: 26px;
+  font-weight: 900;
+  color: #2563eb; 
+  padding: 0 24px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.5px;
+}
+
+.sidebar-section-label {
+  padding: 0 24px;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #9ca3af;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  padding-right: 16px; 
+}
+
+.menu-item {
+  padding: 12px 24px;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  margin-bottom: 4px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-item:hover {
+  background-color: #f3f4f6;
+  color: #111;
+}
+
+/* Item Activo */
+.menu-item.active {
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. LIMPIEZA: Header sin palabras */
+.top-nav {
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; 
+  padding: 0 40px;
+}
+
+.nav-icons {
+  display: flex;
+  gap: 20px;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Área de trabajo */
+.content-wrapper {
+  padding: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.config-header {
+  margin-bottom: 30px;
+}
+
+.section-headline {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 10px 0;
+}
+
+.section-desc {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* --- FORMULARIOS --- */
+.config-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.input-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9fafb;
+  transition: border 0.2s, background 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: #2563eb;
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-textarea {
+  min-height: 200px;
+  font-family: "Menlo", "Monaco", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* GRID LAYOUTS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid-check { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; }
+
+/* CHECKBOXES ESTILIZADOS */
+.check-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.check-item:hover { border-color: #bfdbfe; background: #f0f9ff; }
+.check-item input { accent-color: #2563eb; width: 18px; height: 18px; cursor: pointer; }
+
+/* BOTÓN ACCIÓN */
+.actions-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-primary {
+  background-color: #14b8a6; /* Teal original */
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15px;
+  box-shadow: 0 4px 6px rgba(20, 184, 166, 0.2);
+  transition: transform 0.2s;
+}
+.btn-primary:hover { background-color: #0d9488; transform: translateY(-2px); }
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.modal-container {
+  display: flex;
+  height: 60vh;
+}
+
+/* Sidebar */
+.modal-sidebar {
+  width: 180px;
+  background: #f8f9fa;
+  border-right: 1px solid #eee;
+  padding: 1rem 0;
+}
+
+.modal-sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-sidebar button {
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.modal-sidebar button.active {
+  background: #fff;
+  color: #007bff;
+  font-weight: bold;
+  border-left: 4px solid #007bff;
+}
+
+/* Form Area */
+.modal-form-area {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+/* Grid Systems */
+.grid-check-modal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.check-card {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.check-card.active {
+  border-color: #007bff;
+  background: #e7f1ff;
+}
+
+.grid-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-group input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Editor & Preview */
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.html-code-editor {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 15px;
+  border-radius: 6px;
+  min-height: 150px;
+  resize: vertical;
+}
+
+.preview-container {
+  border: 2px dashed #eee;
+  padding: 10px;
+  background: white;
+  min-height: 100px;
+}
+
+.section-label {
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Plantillas */
+.templates-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.save-template-form {
+  display: flex;
+  gap: 10px;
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.save-template-form input { flex: 1; padding: 8px; }
+
+.template-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.card-btns { display: flex; gap: 5px; }
+
+/* Footer Buttons */
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-primary { background: #007bff; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; }
+.btn-save-main { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-secondary { background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+.btn-danger { background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; }
+
+/* 1. Bloqueamos el scroll en el nivel superior para que el Navbar no suba */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* Esto mata el scroll de toda la página */
+}
+
+/* 2. El contenedor de esta vista específica */
+.pantalla-fija-usuarios {
+  display: flex;
+  position: relative;
+  /* IMPORTANTE: Ajusta el '80px' según el alto real de tu Navbar */
+  height: calc(100vh - 80px); 
+  width: 100vw;
+  overflow: hidden; /* No permite que el sidebar o el fondo se muevan */
+}
+
+/* 3. Sidebar: Ahora sí se queda clavado a la izquierda */
+.sidebar-dinamico {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%; /* Mide exactamente el alto del contenedor padre */
+  background: white;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+/* 4. EL ÚNICO LUGAR DONDE HAY SCROLL */
+.seccion-tabla-scroll {
+  flex: 1;
+  margin-left: 60px; /* Ancho del sidebar cerrado */
+  height: 100%;
+  overflow-y: auto; /* AQUÍ es donde permitimos que el mouse baje */
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+/* 5. Botón Registrar: 'fixed' o 'absolute' respecto al contenedor fijo */
+.btn-registrar-usuarios-fijo {
+  position: fixed;
+  bottom: 25px;
+  right: 35px;
+  z-index: 2000; /* Por encima de todo */
+}
+
+/* 6. Header de la tabla: Para que no se pierda al bajar */
+.tabla-usuarios-lees thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f6f9;
+  z-index: 10;
+}

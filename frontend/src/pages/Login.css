@@ -1,0 +1,125 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+}
+
+.login-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* Lado Izquierdo */
+.login-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+/* --- AJUSTE: Subimos todo el bloque un poco --- */
+.login-form-container {
+  width: 100%;
+  max-width: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-30px); /* Esto sube el bloque completo sin romper el flex */
+}
+
+.logo-text {
+  color: #0d6efd;
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 30px; /* Reducimos un poco para compactar arriba */
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.login-input {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* --- AJUSTE: Separamos "Perdiste tu contraseña" --- */
+.forgot-password {
+  color: #0d6efd;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;    /* Espacio extra arriba para que no choque con el check */
+  margin-bottom: 20px; /* Espacio extra abajo para que respire antes del botón */
+  display: block;      /* Asegura que los márgenes funcionen bien */
+}
+
+.login-button {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 30px;
+  transition: background-color 0.3s;
+}
+
+.login-button:hover {
+  background-color: #0b5ed7; /* Oscurece un poco al pasar el mouse */
+}
+
+/* --- AJUSTE: Estilo del check "Recuérdame" --- */
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #495057;
+}
+
+/* Lado Derecho */
+.login-right {
+  flex: 1;
+  background-color: #3b82f6; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.welcome-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.welcome-content h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.welcome-content p {
+  font-size: 18px;
+}
+
+.patient-access {
+  color: #0d6efd;
+  text-decoration: none;
+  font-size: 18px; 
+  font-weight: bold;
+  margin-top: 10px;
+  transition: color 0.3s ease;
+  display: block;
+}
+
