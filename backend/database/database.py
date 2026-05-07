@@ -4,7 +4,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 # 1. Datos de conexión
-SERVER = r'DESKTOP-0NLCGK8\SQLEXPRESS' 
+SERVER = r'DESKTOP-P1CVH16\SQLEXPRESS' 
 DATABASE = 'SISTEMA_WEB_TELERADIOLOGÍA'
 DRIVER = 'ODBC Driver 17 for SQL Server' 
 

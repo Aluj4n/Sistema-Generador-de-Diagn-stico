@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { apiLocal } from '../api/axios'; 
 import './Login.css';
+//Libreria Recaptcha
+import ReCAPTCHA from 'react-google-recaptcha';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -9,6 +11,8 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  //variable de estado que inicoia en false
+  const [captchaValido, setCaptchaValido] = useState(false);
 
   // 1. EFECTO: Si ya hay sesión activa, saltamos el login automáticamente
   useEffect(() => {
@@ -51,6 +55,12 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    // si el usuario no hace el captcha, aprarecera el siguiente mensaje
+    if (!captchaValido) {
+      alert("Completa el captcha para continuar.");
+      return;
+    }
+
     try {
       const response = await apiLocal.post('/auth/login', {
         email: email,
@@ -75,6 +85,12 @@ const Login = () => {
       const mensajeError = error.response?.data?.detail || "Error de credenciales o servidor";
       alert(mensajeError);
     }
+  };
+
+  //si usuario realiza el captcha, se envia el token y cambia a estado true
+  const onCaptchaChange = (token) => {
+    //
+    setCaptchaValido(!!token);
   };
 
   return (
@@ -105,6 +121,15 @@ const Login = () => {
               required
             />
   
+            <div style={{ margin: '15px 0', display: 'flex', justifyContent: 'center' }}>
+              <ReCAPTCHA
+                //"clave de sitio web" captcha
+                sitekey="6LdfHd0sAAAAAP1IZxZJDdzBBMhp1flqUAbKUSO5"
+                //llamado de funcion
+                onChange={onCaptchaChange}
+              />
+            </div>
+
             <div className="remember-me">
               <input 
                 type="checkbox" 
